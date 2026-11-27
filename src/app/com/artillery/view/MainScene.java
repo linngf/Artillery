@@ -18,7 +18,7 @@ extends Application {
 
     public void start(Stage primaryStage) throws Exception {
         Parent root = (Parent)FXMLLoader.load((java.net.URL)MainScene.class.getResource("/fxml/main.fxml"));
-        primaryStage.setTitle("结香 " + Constants.VERSION);
+        primaryStage.setTitle("Artillery " + Constants.VERSION);
         Scene scene = new Scene(root);
         primaryStage.setScene(scene);
         primaryStage.show();
