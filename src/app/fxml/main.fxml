@@ -129,12 +129,13 @@
                             <padding>
                                 <Insets bottom="12.0" left="20.0" right="20.0" top="20.0" />
                             </padding>
-                            <Label fx:id="aboutversionlabel" style="-fx-font-size: 34px; -fx-font-weight: bold;" text="结香 %s" textAlignment="CENTER" />
+                            <Label fx:id="aboutversionlabel" style="-fx-font-size: 34px; -fx-font-weight: bold;" text="Artillery %s" textAlignment="CENTER" />
                             <Label fx:id="aboutlauthorabel" style="-fx-font-size: 12px;" text="基于 Artillery 二次开发 · 原作者 Weik1 / AbelChe" textFill="#777777" />
+                            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="二次开发 / 深入验证扩展：结香" />
                             <Label style="-fx-font-size: 16px;" text="插件化 JAVA 中间件漏洞扫描器（Weblogic、Tomcat、Spring...）" />
                             <Label style="-fx-font-size: 12px;" text="有问题联系 MjI1OTEwOTI2NEBxcS5jb20=" textFill="#555555" />
                             <Label style="-fx-font-size: 14px;" text="项目地址：" />
-                            <Hyperlink style="-fx-font-size: 14px;" text="https://github.com/linngf/JieXiang" />
+                            <Hyperlink style="-fx-font-size: 14px;" text="https://github.com/linngf/Artillery" />
                             <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="免责声明" textFill="#ff0101" />
                             <Label style="-fx-font-size: 13px;" maxWidth="900.0" text="本工具仅面向拥有合法授权的渗透测试安全人员及进行常规操作的网络运维人员" textAlignment="CENTER" wrapText="true" />
                             <Label style="-fx-font-size: 13px;" maxWidth="900.0" text="用户可在取得足够合法授权且非商用的前提下进行下载、复制、传播或使用" textAlignment="CENTER" wrapText="true" />
@@ -150,7 +151,7 @@
             <children>
                 <Label fx:id="proxyStatusLabel" />
                 <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="10.0" />
-                <Label fx:id="versionLabel" text="结香 %s" />
+                <Label fx:id="versionLabel" text="Artillery %s" />
                 <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="10.0" />
                 <Label fx:id="authorLabel" text="by 结香" />
             </children>

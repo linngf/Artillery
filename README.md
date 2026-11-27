@@ -1,12 +1,14 @@
-# 结香（JieXiang）
+# Artillery（二次开发版）
 
-结香 —— 插件化 JAVA 中间件漏洞扫描器（Weblogic / Tomcat / JBoss），基于 [Weik1/Artillery](https://github.com/Weik1/Artillery) 二次开发。
+Artillery —— 插件化 JAVA 中间件漏洞扫描器（Weblogic / Tomcat / JBoss）。
+
+本仓库是在 [Weik1/Artillery](https://github.com/Weik1/Artillery) 分发版（v1.0.1）基础上的二次开发版本，由 **结香** 维护。
 
 - 原作者：**Weik1、AbelChe**
 - 上游项目：https://github.com/Weik1/Artillery
-- 本项目：https://github.com/linngf/JieXiang
+- 本项目：https://github.com/linngf/Artillery
 
-> 本仓库是在上游分发版（v1.0.1）基础上的二次开发版本：补全了插件单点检测，并为全部内置 POC 增加了"深入验证"能力。原作者署名与 GPL-3.0 许可证均保留。
+> 程序名与窗口标题保持 **Artillery**；"结香"为二次开发者署名。原作者署名与 GPL-3.0 许可证均保留。
 
 ![关于页](docs/preview_about.png)
 
@@ -24,12 +26,12 @@
    - WebLogic CVE-2018-2894：未授权上传页确认（疑似级，需人工完成上传链）
    - WebLogic CVE-2020-2551：版本收窄 + GIOP 探测（疑似级，JNDI 利用链需人工确认）
 3. **DNSLog 自动化**：回连域名留空时自动使用 dnslog.cn 建会话并轮询；也可填写自定义 DNSLog 主域人工核对。
-4. **品牌化**：关于页标题改为"结香"，窗口标题保持原来的 "Artillery"，保留原作者署名与上游链接。
+4. **关于页**：新增二次开发署名"结香"，程序名与窗口标题保持 Artillery，原作者署名与上游链接保留。
 
 ## 快速开始
 
 1. 安装 **JDK 8**（程序使用 JavaFX 8，建议 Oracle JDK 8）。
-2. 下载 Release 中的 `JieXiang-v1.0.1.zip` 并解压。
+2. 下载 Release 中的 `Artillery-v1.0.1.zip` 并解压。
 3. 双击 `start.bat` 启动。
 4. "插件"Tab → 选择类型、插件，填写目标（如 `http://127.0.0.1:7001/`）→ `Check` 做入口探测 → `深入验证` 做确认。
 5. 深入验证的"回连域名"留空则自动使用 dnslog.cn；纯内网目标请填写目标可达的 DNSLog 主域。
@@ -55,7 +57,7 @@ Plugin/
 src/app/        # 应用层补丁源码（MainController、MainScene、Verify 公共类、main.fxml）
 src/payloads/   # 27 个 POC 的源码（含 Verify 实现）
 docs/           # 预览图
-dist/           # 可运行发布包 JieXiang-v1.0.1.zip
+dist/           # 可运行发布包 Artillery-v1.0.1.zip
 BUILD.md        # 构建与回写说明
 LICENSE         # GPL-3.0（沿用上游 Licence）
 ```
