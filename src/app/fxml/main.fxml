@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<GridPane prefHeight="684.0" prefWidth="958.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.artillery.controller.MainController">
+    <children>
+        <TabPane fx:id="mainTab" maxHeight="1.7976931348623157E308" tabClosingPolicy="UNAVAILABLE" GridPane.vgrow="ALWAYS">
+            <tabs>
+                <Tab text="扫描">
+                    <content>
+                        <SplitPane fx:id="scansplitpane" dividerPositions="0.5" maxHeight="1.7976931348623157E308" orientation="VERTICAL">
+                            <TableView fx:id="taskTable" focusTraversable="false" layoutX="14.0" layoutY="14.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="368.0" prefWidth="933.0" tableMenuButtonVisible="true">
+                                <columns>
+                                    <TableColumn fx:id="yyyy" prefWidth="215.0" text="目标">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="taskUrl" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn minWidth="0.0" prefWidth="104.0" text="类型">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="taskType" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn prefWidth="155.0" text="漏洞">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="taskVul" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn prefWidth="125.0" text="时间">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="taskCreateTime" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn prefWidth="358.0" text="状态">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="taskStatus" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                </columns>
+                                <contextMenu>
+                                    <ContextMenu>
+                                        <items>
+                                            <MenuItem mnemonicParsing="false" onAction="#TaskAdd" text="新增" />
+                                            <!--                                        <MenuItem mnemonicParsing="false" onAction="#TaskExploit" text="利用" />-->
+                                            <MenuItem mnemonicParsing="false" onAction="#VulInfo" text="信息" />
+                                            <MenuItem mnemonicParsing="false" onAction="#TaskDelete" text="删除" />
+                                        </items>
+                                    </ContextMenu>
+                                </contextMenu>
+                                <cursor>
+                                    <Cursor fx:constant="DEFAULT" />
+                                </cursor>
+                                <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                </columnResizePolicy>
+                            </TableView>
+
+                            <ScrollPane fx:id="scanscrollpane" fitToHeight="true" fitToWidth="true" layoutX="14.0" layoutY="392.0" prefHeight="212.0" prefViewportHeight="148.0" prefViewportWidth="139.0" prefWidth="936.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="13.0" AnchorPane.topAnchor="392.0">
+                                <content>
+
+                                    <TextFlow fx:id="scanconsole" focusTraversable="true" layoutX="24.0" layoutY="403.0" lineSpacing="10.0" prefHeight="208.0" prefWidth="932.0" style="-fx-background-color: #2c2c2c;-fx-padding: 5px 5px 5px 5px;  -fx-text-fill: #ffffff;">
+                                        <opaqueInsets>
+                                            <Insets bottom="5.0" left="5.0" right="25.0" top="5.0" />
+                                        </opaqueInsets>
+                                    </TextFlow>
+
+                                </content>
+                            </ScrollPane>
+                        </SplitPane>
+                    </content>
+                </Tab>
+                <Tab text="插件">
+                    <content>
+                        <SplitPane dividerPositions="0.5" maxHeight="1.7976931348623157E308" orientation="VERTICAL">
+                            <TableView fx:id="pluginTable" layoutX="18.0" layoutY="15.0" prefHeight="329.0" prefWidth="928.0">
+                                <columns>
+                                    <TableColumn prefWidth="33.0" text="序号">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="pluginId" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn prefWidth="165.0" text="名称">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="pluginName" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn prefWidth="175.0" text="类型">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="pluginType" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                    <TableColumn prefWidth="551.0" text="路径">
+                                        <cellValueFactory>
+                                            <PropertyValueFactory property="pluginPath" />
+                                        </cellValueFactory>
+                                    </TableColumn>
+                                </columns>
+                            </TableView>
+                            <TitledPane layoutX="19.0" layoutY="354.0" prefHeight="227.0" prefWidth="927.0" text="插件CHECK">
+                                <content>
+                                    <AnchorPane prefHeight="112.0" prefWidth="925.0">
+                                        <children>
+                                            <Label layoutX="21.0" layoutY="20.0" text="类型:" />
+                                            <ChoiceBox fx:id="payloadtype" onAction="#selectType" layoutX="62.0" layoutY="15.0" prefHeight="27.0" prefWidth="100.0" />
+                                            <Label layoutX="172.0" layoutY="20.0" prefHeight="17.0" prefWidth="44.0" text="插件:" />
+                                            <ChoiceBox fx:id="exploit" layoutX="216.0" layoutY="15.0" prefHeight="27.0" prefWidth="130.0" />
+                                            <Label layoutX="356.0" layoutY="20.0" text="目标:" />
+                                            <TextField fx:id="checkTarget" layoutX="398.0" layoutY="15.0" prefHeight="27.0" prefWidth="190.0" promptText="http://127.0.0.1:7001" />
+                                            <Button fx:id="checkButton" onAction="#runPluginCheck" layoutX="596.0" layoutY="15.0" mnemonicParsing="false" prefHeight="27.0" prefWidth="76.0" text="Check" />
+                                            <Button fx:id="deepCheckButton" onAction="#runPluginDeepCheck" layoutX="678.0" layoutY="15.0" mnemonicParsing="false" prefHeight="27.0" prefWidth="90.0" text="深入验证" />
+                                            <Label layoutX="21.0" layoutY="60.0" text="回连域名:" />
+                                            <TextField fx:id="callbackDomain" layoutX="92.0" layoutY="55.0" prefHeight="27.0" prefWidth="240.0" promptText="可选，留空自动使用 dnslog.cn" />
+                                            <Label fx:id="checkResultLabel" layoutX="344.0" layoutY="50.0" prefHeight="48.0" prefWidth="560.0" text="Check 做入口探测；深入验证做无害化确认（OOB 回连 / 命令回显 / 写读验证），结果将在此显示并同步输出到扫描控制台" wrapText="true" />
+                                        </children>
+                                    </AnchorPane>
+                                </content>
+                            </TitledPane>
+                        </SplitPane>
+                    </content>
+                </Tab>
+                <Tab text="关于">
+                    <content>
+                        <VBox alignment="CENTER" spacing="9.0">
+                            <padding>
+                                <Insets bottom="12.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <Label fx:id="aboutversionlabel" style="-fx-font-size: 34px; -fx-font-weight: bold;" text="结香 %s" textAlignment="CENTER" />
+                            <Label fx:id="aboutlauthorabel" style="-fx-font-size: 12px;" text="基于 Artillery 二次开发 · 原作者 Weik1 / AbelChe" textFill="#777777" />
+                            <Label style="-fx-font-size: 16px;" text="插件化 JAVA 中间件漏洞扫描器（Weblogic、Tomcat、Spring...）" />
+                            <Label style="-fx-font-size: 12px;" text="有问题联系 MjI1OTEwOTI2NEBxcS5jb20=" textFill="#555555" />
+                            <Label style="-fx-font-size: 14px;" text="项目地址：" />
+                            <Hyperlink style="-fx-font-size: 14px;" text="https://github.com/linngf/JieXiang" />
+                            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="免责声明" textFill="#ff0101" />
+                            <Label style="-fx-font-size: 13px;" maxWidth="900.0" text="本工具仅面向拥有合法授权的渗透测试安全人员及进行常规操作的网络运维人员" textAlignment="CENTER" wrapText="true" />
+                            <Label style="-fx-font-size: 13px;" maxWidth="900.0" text="用户可在取得足够合法授权且非商用的前提下进行下载、复制、传播或使用" textAlignment="CENTER" wrapText="true" />
+                            <Label style="-fx-font-size: 13px;" maxWidth="900.0" text="在使用本工具的过程中，您应确保自己的所有行为符合当地法律法规，且不得将此软件用于违反中国人民共和国相关法律的活动" textAlignment="CENTER" wrapText="true" />
+                        </VBox>
+                    </content>
+                </Tab>
+<!--                <Tab text="DEV">-->
+<!--                </Tab>-->
+            </tabs>
+        </TabPane>
+        <HBox alignment="CENTER_RIGHT" prefHeight="0.0" prefWidth="819.0" spacing="5.0" GridPane.columnIndex="0" GridPane.halignment="RIGHT" GridPane.hgrow="SOMETIMES" GridPane.rowIndex="1" GridPane.vgrow="SOMETIMES">
+            <children>
+                <Label fx:id="proxyStatusLabel" />
+                <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="10.0" />
+                <Label fx:id="versionLabel" text="结香 %s" />
+                <Separator maxHeight="20.0" orientation="VERTICAL" prefHeight="10.0" />
+                <Label fx:id="authorLabel" text="by 结香" />
+            </children>
+            <padding>
+                <Insets right="10.0" />
+            </padding>
+        </HBox>
+    </children>
+    <columnConstraints>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints />
+        <RowConstraints minHeight="10.0" percentHeight="5.0" vgrow="NEVER" />
+    </rowConstraints>
+</GridPane>
